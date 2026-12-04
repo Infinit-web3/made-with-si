@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The free badge for products, apps and content built with superintelligence (SI). Pick the wording, copy the code, get listed.">
+<link rel="canonical" href="https://made-with.si/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Made with SI">
+<meta property="og:description" content="The free badge for products, apps and content built with superintelligence (SI). Pick the wording, copy the code, get listed.">
+<meta property="og:url" content="https://made-with.si/">
+<meta property="og:image" content="https://made-with.si/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffd400'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='30' fill='%230e1420'%3ESI%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffd400">
+<title>Made with SI</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+/* Layout: a product-label spec sheet. One left-aligned column (max 1120px); the hero splits into copy | sticker sheet
+   and stacks on phones. The stickers are the one loud element; everything else is quiet type on paper. */
+:root {
+  --paper: #ffffff;
+  --paper-2: #f1f3f6;
+  --ink: #0e1420;
+  --ink-2: #596170;
+  --line: #d9dde4;
+  --si: #ffd400;
+  --si-ink: #0e1420;
+  --shadow: 0 10px 30px rgba(14, 20, 32, 0.16), 0 2px 6px rgba(14, 20, 32, 0.10);
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f131a; --paper-2: #181d26; --ink: #f2f4f7; --ink-2: #a7afbc; --line: #2b323e;
+    --si: #ffd400; --si-ink: #0e1420;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.4);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f131a; --paper-2: #181d26; --ink: #f2f4f7; --ink-2: #a7afbc; --line: #2b323e;
+  --si: #ffd400; --si-ink: #0e1420;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--display); font-stretch: 125%; font-weight: 800; letter-spacing: -0.01em; line-height: 1.05; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(3rem, 9vw, 6.5rem); line-height: 0.95; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); }
+h3 { font-size: 1.15rem; font-stretch: 112%; line-height: 1.25; }
+p { margin: 0; }
+.measure { max-width: 60ch; }
+.muted { color: var(--ink-2); }
+.small { font-size: 0.9rem; }
+:focus-visible { outline: 3px solid var(--si); outline-offset: 2px; }
+
+/* Header */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; flex-wrap: wrap; }
+.top nav { display: flex; gap: 22px; flex-wrap: wrap; }
+.top nav a { text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+.top nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.brand img { display: block; height: 28px; width: auto; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 40px; align-items: center; padding-block: 48px 72px; }
+.hero-copy { display: grid; gap: 22px; min-width: 0; }
+.lede { font-size: 1.35rem; line-height: 1.4; font-weight: 500; max-width: 26ch; text-wrap: pretty; }
+.fact { max-width: 52ch; color: var(--ink-2); text-wrap: pretty; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 22px; border-radius: 8px;
+  font: inherit; font-weight: 600; font-size: 1rem; text-decoration: none; cursor: pointer;
+  border: 2px solid var(--ink); background: transparent; color: var(--ink);
+}
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn.primary:hover { opacity: 0.9; }
+.btn.small { min-height: 40px; padding: 0 16px; font-size: 0.95rem; border-width: 1.5px; }
+
+/* Sticker sheet */
+.sheet {
+  position: relative; min-width: 0; width: 100%; max-width: 100%; aspect-ratio: 5 / 4;
+  background: var(--paper-2); border-radius: 18px;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 28px 28px; background-position: -1px -1px;
+  overflow: hidden;
+}
+.sticker {
+  position: absolute; display: block;
+  padding: 4px; background: #ffffff; border-radius: 12px; box-shadow: var(--shadow);
+  transform: rotate(var(--r, 0deg)) scale(var(--s, 1));
+  transform-origin: center;
+}
+.sticker img { display: block; height: 32px; width: auto; }
+.sticker.lead img { height: 46px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sticker { transition: transform 0.35s cubic-bezier(.2,.8,.2,1); }
+  .sheet:hover .sticker.lead { transform: rotate(0deg) scale(var(--s, 1)) translateY(-4px); }
+}
+
+/* Sections */
+section { padding-block: 64px; border-top: 1px solid var(--line); }
+.sec-head { display: grid; gap: 14px; margin-bottom: 34px; }
+.sec-head p { max-width: 58ch; text-wrap: pretty; }
+
+/* Generator */
+.gen-panel { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 28px; align-items: start; }
+.controls { display: grid; gap: 22px; min-width: 0; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 10px; }
+legend { padding: 0; font-weight: 600; margin-bottom: 4px; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg label {
+  position: relative; display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px;
+  border-radius: 8px; background: var(--paper-2); border: 1.5px solid transparent; cursor: pointer; font-weight: 500; user-select: none;
+}
+.seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.seg label:has(input:checked) { background: var(--ink); color: var(--paper); }
+.seg label:has(input:focus-visible) { outline: 3px solid var(--si); outline-offset: 2px; }
+.swatch { width: 14px; height: 14px; border-radius: 4px; margin-right: 9px; border: 1px solid var(--line); flex: none; }
+.preview { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pv { display: grid; place-items: center; min-height: 118px; border-radius: 12px; padding: 20px; }
+.pv.light { background: #ffffff; border: 1px solid var(--line); }
+.pv.dark { background: #1a1f28; }
+.pv img { max-width: 100%; height: auto; }
+.pv-cap { grid-column: 1 / -1; font-size: 0.85rem; color: var(--ink-2); }
+.output { display: grid; gap: 12px; min-width: 0; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab { font: inherit; font-weight: 600; font-size: 0.95rem; padding: 9px 14px; border-radius: 8px; border: 1.5px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.codebox { position: relative; min-width: 0; }
+.codebox textarea {
+  width: 100%; min-height: 150px; resize: vertical; display: block;
+  font-family: var(--mono); font-size: 0.86rem; line-height: 1.5;
+  padding: 16px 16px 56px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper-2); color: var(--ink);
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.codebox .actions { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 8px; }
+.note { font-size: 0.95rem; color: var(--ink-2); max-width: 60ch; text-wrap: pretty; }
+
+/* Badge rules (spec sheet) */
+.spec { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px 32px; }
+.spec div { display: grid; gap: 6px; min-width: 0; }
+.spec dt { font-weight: 700; }
+.spec dd { margin: 0; color: var(--ink-2); font-size: 0.95rem; }
+.spec .fig { height: 64px; display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.spec .fig img { height: 20px; width: auto; }
+.clear { position: relative; display: inline-block; padding: 8px; outline: 1.5px dashed var(--ink-2); outline-offset: 0; }
+.clear img { display: block; height: 24px; width: auto; }
+.bad { opacity: 0.55; filter: saturate(0.3); }
+.bad img { height: 24px; transform: scaleX(1.5); transform-origin: left; }
+
+/* Directory */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.tile { border: 1.5px dashed var(--line); border-radius: 14px; padding: 22px; min-height: 150px; display: grid; align-content: space-between; gap: 18px; color: var(--ink-2); }
+.tile strong { color: var(--ink); font-weight: 600; }
+.tile img { height: 24px; width: auto; opacity: 0.6; }
+.tile.featured { border-style: solid; border-color: var(--si); }
+.form { margin-top: 36px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.form-copy { display: grid; gap: 12px; }
+form.submit { display: grid; gap: 14px; min-width: 0; }
+.field { display: grid; gap: 6px; }
+.field label { font-weight: 600; font-size: 0.95rem; }
+.field input, .field textarea {
+  width: 100%; font: inherit; font-size: 1rem; padding: 12px 14px; border-radius: 8px;
+  border: 1.5px solid var(--line); background: var(--paper); color: var(--ink);
+}
+.field textarea { min-height: 84px; resize: vertical; }
+.field input:focus, .field textarea:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 3px var(--si); }
+.result { display: grid; gap: 12px; padding: 18px; border-radius: 12px; background: var(--paper-2); }
+.result .addr { font-weight: 700; font-size: 1.1rem; user-select: all; overflow-wrap: anywhere; }
+.result textarea { width: 100%; min-height: 160px; font-family: var(--mono); font-size: 0.86rem; padding: 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+.err { color: #b42318; font-size: 0.95rem; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .err { color: #ff8a80; } }
+:root[data-theme="dark"] .err { color: #ff8a80; }
+
+/* Family */
+.family { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.family > div { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 18px 32px; padding-block: 22px; border-bottom: 1px solid var(--line); align-items: start; }
+.family img { height: 28px; width: auto; max-width: 100%; }
+.family .soon.live { border-style: solid; border-color: var(--ink); color: var(--ink); text-decoration: none; }
+.family .soon { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 7px; border: 1.5px dashed var(--line); color: var(--ink-2); font-weight: 600; font-size: 0.9rem; white-space: nowrap; }
+.family p { color: var(--ink-2); max-width: 62ch; text-wrap: pretty; }
+.family strong { color: var(--ink); display: block; margin-bottom: 4px; }
+
+/* FAQ */
+.faq { display: grid; gap: 0; border-top: 1px solid var(--line); max-width: 760px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; padding-block: 18px; font-weight: 600; font-size: 1.1rem; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: 1.4rem; line-height: 1; color: var(--ink-2); flex: none; }
+.faq details[open] summary::after { content: "–"; }
+.faq .a { padding-bottom: 20px; color: var(--ink-2); max-width: 62ch; text-wrap: pretty; }
+
+/* Footer */
+footer { border-top: 1px solid var(--line); padding-block: 36px 48px; display: grid; gap: 14px; color: var(--ink-2); font-size: 0.95rem; }
+footer .addr { font-weight: 600; color: var(--ink); user-select: all; }
+footer .row { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
+
+/* Toast */
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 12px 18px; border-radius: 10px; font-weight: 600; box-shadow: var(--shadow); max-width: calc(100vw - 32px); }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; gap: 32px; padding-block: 28px 56px; }
+  .sheet { aspect-ratio: 4 / 3; }
+  .gen-panel, .form { grid-template-columns: 1fr; }
+  .family > div { grid-template-columns: 1fr; gap: 10px; }
+  section { padding-block: 48px; }
+}
+@media (max-width: 480px) {
+  .sticker img { height: 24px; }
+  .sticker.lead img { height: 34px; }
+  .preview { grid-template-columns: 1fr; }
+  .top nav { gap: 14px; }
+}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="#top" aria-label="Made with SI, home"><img src="badges/made-with-si-black.svg" alt="Made with SI"></a>
+  <nav aria-label="Sections">
+    <a href="#badge">Badge</a>
+    <a href="#directory">Directory</a>
+    <a href="#family">Family</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero" style="border-top: 0;">
+    <div class="hero-copy">
+      <h1>Made with SI</h1>
+      <p class="lede">The free badge for products, apps and content built with superintelligence.</p>
+      <p class="fact">On 29 September 2026 the United States ordered its agencies to say Super Intelligence, SI, instead of artificial intelligence. Nvidia, SpaceX and Salesforce switched within days. Whatever you call it, if you build with it, this is your label.</p>
+      <div class="cta">
+        <a class="btn primary" href="#badge">Get your badge</a>
+        <a class="btn" href="#directory">List your product</a>
+      </div>
+    </div>
+    <div class="sheet" aria-hidden="true">
+      <span class="sticker lead" style="--r:-5deg; left:9%; top:12%"><img src="badges/made-with-si-black.svg" alt=""></span>
+      <span class="sticker" style="--r:4deg; right:8%; top:14%"><img src="badges/generated-by-si-white.svg" alt=""></span>
+      <span class="sticker" style="--r:-2deg; left:14%; top:52%"><img src="badges/designed-by-si-yellow.svg" alt=""></span>
+      <span class="sticker" style="--r:7deg; right:14%; top:50%"><img src="badges/driven-by-si-black.svg" alt=""></span>
+      <span class="sticker" style="--r:-8deg; left:44%; top:78%"><img src="badges/made-with-si-yellow.svg" alt=""></span>
+    </div>
+  </section>
+
+  <section id="badge">
+    <div class="sec-head">
+      <h2>Make your badge</h2>
+      <p class="muted">Pick the wording and the colour, copy the code, paste it into your site, README or app. No sign-up. The badge links back here, and that link is how we find your product for the directory.</p>
+    </div>
+    <div class="gen-panel">
+      <div class="controls">
+        <fieldset>
+          <legend>Wording</legend>
+          <div class="seg" id="wording">
+            <label><input type="radio" name="variant" value="made-with" id="v-made-with" checked>Made with SI</label>
+            <label><input type="radio" name="variant" value="generated-by" id="v-generated-by">Generated by SI</label>
+            <label><input type="radio" name="variant" value="designed-by" id="v-designed-by">Designed by SI</label>
+            <label><input type="radio" name="variant" value="driven-by" id="v-driven-by">Driven by SI</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Colour</legend>
+          <div class="seg" id="colour">
+            <label><input type="radio" name="theme" value="black" id="t-black" checked><span class="swatch" style="background:#0e1420"></span>Black</label>
+            <label><input type="radio" name="theme" value="white" id="t-white"><span class="swatch" style="background:#ffffff"></span>White</label>
+            <label><input type="radio" name="theme" value="yellow" id="t-yellow"><span class="swatch" style="background:#ffd400"></span>Yellow</label>
+          </div>
+        </fieldset>
+        <div class="preview" aria-live="polite">
+          <div class="pv light"><img id="pv-light" src="badges/made-with-si-black.svg" alt="Badge preview on a light background"></div>
+          <div class="pv dark"><img id="pv-dark" src="badges/made-with-si-black.svg" alt="Badge preview on a dark background"></div>
+          <p class="pv-cap" id="pv-cap">143 × 32 px. Scales to any size.</p>
+        </div>
+      </div>
+      <div class="output">
+        <div class="tabs" role="tablist" aria-label="Code format">
+          <button class="tab" role="tab" id="tab-html" aria-selected="true" data-fmt="html" type="button">HTML</button>
+          <button class="tab" role="tab" id="tab-md" aria-selected="false" data-fmt="md" type="button">Markdown</button>
+          <button class="tab" role="tab" id="tab-svg" aria-selected="false" data-fmt="svg" type="button">SVG</button>
+        </div>
+        <div class="codebox">
+          <textarea id="code" readonly aria-label="Embed code" spellcheck="false"></textarea>
+          <div class="actions">
+            <a class="btn small" id="dl" href="badges/made-with-si-black.svg" download hidden>Download SVG</a>
+            <button class="btn small primary" id="copy" type="button">Copy</button>
+          </div>
+        </div>
+        <p class="note">HTML works on any website. Markdown is for GitHub, GitLab and docs. SVG gives you the file itself if you want to host it yourself. Keep the link to made-with.si either way.</p>
+      </div>
+    </div>
+
+    <dl class="spec" aria-label="How to use the badge">
+      <div>
+        <dt>Minimum height 20 px</dt>
+        <div class="fig"><img src="badges/made-with-si-black.svg" alt="" style="height:20px"><img src="badges/made-with-si-black.svg" alt="" style="height:32px"></div>
+        <dd>Below 20 px the wording stops being readable. 28 to 32 px is right for most footers and READMEs.</dd>
+      </div>
+      <div>
+        <dt>Clear space 8 px</dt>
+        <div class="fig"><span class="clear"><img src="badges/made-with-si-white.svg" alt=""></span></div>
+        <dd>Keep a gap of at least a quarter of the badge height around it, so it reads as a label and not as part of your text.</dd>
+      </div>
+      <div>
+        <dt>No recolouring or stretching</dt>
+        <div class="fig bad"><img src="badges/made-with-si-black.svg" alt=""></div>
+        <dd>Use black, white or yellow as supplied. Scale proportionally. The yellow is #FFD400 and the ink is #0E1420 if you need to match them.</dd>
+      </div>
+      <div>
+        <dt>Keep the link</dt>
+        <div class="fig"><img src="badges/made-with-si-yellow.svg" alt=""></div>
+        <dd>The badge points to made-with.si. That link is the whole deal: it is free, and it is how your product gets found here.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section id="directory">
+    <div class="sec-head">
+      <h2>Products made with SI</h2>
+      <p class="muted">Everything that wears the badge, in one place. The directory opens with the first listings, and the first 50 get a featured spot, free, for good.</p>
+    </div>
+    <div class="grid" aria-label="Directory listings">
+      <div class="tile featured"><img src="badges/made-with-si-black.svg" alt=""><div><strong>Spot 1 of 50</strong><br>Featured, free, permanently. Reserved for the first product that lists.</div></div>
+      <div class="tile"><img src="badges/generated-by-si-black.svg" alt=""><div><strong>Spot 2 of 50</strong><br>Your product name, one line about it, and what it is built with.</div></div>
+      <div class="tile"><img src="badges/driven-by-si-black.svg" alt=""><div><strong>Spot 3 of 50</strong><br>Listings are reviewed by a person before they go up.</div></div>
+    </div>
+
+    <div class="form">
+      <div class="form-copy">
+        <h3>List your product</h3>
+        <p class="muted">Fill this in and send it to us. Every listing is checked by a person, so it may take a day or two to appear. Free, and no account needed.</p>
+        <p class="muted small">We list products, apps, sites and tools that were built with SI and carry the badge. We do not list anything that just sells access to a model.</p>
+      </div>
+      <form class="submit" id="listing" novalidate>
+        <div class="field"><label for="f-name">Product name</label><input id="f-name" name="name" type="text" required autocomplete="organization"></div>
+        <div class="field"><label for="f-url">Website</label><input id="f-url" name="url" type="url" placeholder="https://" required></div>
+        <div class="field"><label for="f-desc">One line about it</label><textarea id="f-desc" name="desc" maxlength="200" required></textarea></div>
+        <div class="field"><label for="f-tools">Built with</label><input id="f-tools" name="tools" type="text" placeholder="Claude, GPT, Gemini, your own model…"></div>
+        <div class="field"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+        <p class="err" id="f-err" hidden></p>
+        <div><button class="btn primary" type="submit">Prepare my listing</button></div>
+        <div class="result" id="result" hidden>
+          <p>Send this to <span class="addr">hello@made-with.si</span> from your own mailbox, or copy it and paste it into any email.</p>
+          <textarea id="result-text" readonly aria-label="Your listing"></textarea>
+          <div class="cta">
+            <button class="btn small primary" type="button" id="copy-listing">Copy listing</button>
+            <a class="btn small" id="mail-link" href="#">Open in your mail app</a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="family">
+    <div class="sec-head">
+      <h2>One badge, six jobs</h2>
+      <p class="muted">The same label in different words, each on its own .si address. Four are ready in the generator today, the news page is live, and Expert in SI is on the way.</p>
+    </div>
+    <div class="family">
+      <div><img src="badges/made-with-si-black.svg" alt="Made with SI"><p><strong>Products, apps and sites built with SI.</strong>The general badge. If in doubt, use this one. Lives at made-with.si.</p></div>
+      <div><img src="badges/generated-by-si-black.svg" alt="Generated by SI"><p><strong>Text, images, video and code the SI produced.</strong>A plain transparency label. Useful now that the EU AI Act asks for AI-generated content to be disclosed. Lives at generated-by.si.</p></div>
+      <div><img src="badges/designed-by-si-black.svg" alt="Designed by SI"><p><strong>Design work.</strong>Logos, layouts, interfaces, packaging. Lives at designed-by.si.</p></div>
+      <div><img src="badges/driven-by-si-black.svg" alt="Driven by SI"><p><strong>Agents and automations.</strong>For products where SI does the work at runtime, not just at build time. Lives at driven-by.si.</p></div>
+      <div><span class="soon">Expert in SI</span><p><strong>People.</strong>A directory of consultants, developers and agencies who build with SI. Coming at expert-in.si.</p></div>
+      <div><a class="soon live" href="https://welcome-to.si/">Welcome to SI</a><p><strong>The news.</strong>What the labs said today, in a few lines, from the primary sources. Live at welcome-to.si.</p></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="sec-head">
+      <h2>Questions</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>What is SI?</summary>
+        <div class="a">Superintelligence. On 22 September 2026 the US President told the UN General Assembly that artificial intelligence would be called superintelligence from now on, and on 29 September an executive order made it official for US federal agencies. Companies are switching at their own pace. The badge works either way: it says your product was built with the technology, whatever name wins.</div>
+      </details>
+      <details>
+        <summary>Is the badge really free?</summary>
+        <div class="a">Yes. For everyone, including commercial use, with no sign-up and no limit on how many places you put it. The one condition is that the badge keeps its link to made-with.si.</div>
+      </details>
+      <details>
+        <summary>Do I have to list my product to use the badge?</summary>
+        <div class="a">No. The badge is free on its own. Listing is free too, and it is how people who land here find you.</div>
+      </details>
+      <details>
+        <summary>Can I host the SVG myself?</summary>
+        <div class="a">Yes. Choose the SVG tab, copy the file, host it wherever you like. Keep the link and don't change the colours.</div>
+      </details>
+      <details>
+        <summary>Who is behind this?</summary>
+        <div class="a">Infinit d.o.o., an e-commerce company in Ljubljana, Slovenia, that builds with SI every day. .si is Slovenia's country domain and SI is superintelligence. The badge lives where the two meet.</div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="row">
+    <img src="badges/made-with-si-black.svg" alt="Made with SI" height="24" style="height:24px;width:auto">
+    <span>Infinit d.o.o., Ljubljana, Slovenia</span>
+    <span class="addr">hello@made-with.si</span>
+  </div>
+  <p>made-with.si, generated-by.si, designed-by.si, driven-by.si, expert-in.si and welcome-to.si are one family. © 2026 Infinit d.o.o.</p>
+</footer>
+
+<script>
+(function () {
+  var BADGES = {
+    "made-with":    { label: "Made with SI",    black: 143.25, white: 143.25, yellow: 143.25 },
+    "generated-by": { label: "Generated by SI", black: 173.42, white: 173.42, yellow: 173.42 },
+    "designed-by":  { label: "Designed by SI",  black: 158.93, white: 158.93, yellow: 158.93 },
+    "driven-by":    { label: "Driven by SI",    black: 138.54, white: 138.54, yellow: 138.54 }
+  };
+  var SITE = "https://made-with.si";
+  var state = { variant: "made-with", theme: "black", fmt: "html" };
+  var svgCache = {};
+
+  var $ = function (id) { return document.getElementById(id); };
+  var code = $("code"), pvL = $("pv-light"), pvD = $("pv-dark"), cap = $("pv-cap"), dl = $("dl");
+
+  function file() { return state.variant + "-si-" + state.theme + ".svg"; }
+  function width() { return Math.round(BADGES[state.variant][state.theme]); }
+
+  function embedHtml() {
+    var f = file(), l = BADGES[state.variant].label;
+    return '<a href="' + SITE + '/?ref=badge" title="' + l + '">\n' +
+           '  <img src="' + SITE + '/badges/' + f + '" alt="' + l + '" width="' + width() + '" height="32">\n' +
+           '</a>';
+  }
+  function embedMd() {
+    var f = file(), l = BADGES[state.variant].label;
+    return '[![' + l + '](' + SITE + '/badges/' + f + ')](' + SITE + '/?ref=badge)';
+  }
+  function render() {
+    var f = file();
+    pvL.src = "badges/" + f; pvD.src = "badges/" + f;
+    pvL.alt = BADGES[state.variant].label + " badge on a light background";
+    pvD.alt = BADGES[state.variant].label + " badge on a dark background";
+    cap.textContent = width() + " × 32 px. Scales to any size.";
+    dl.href = "badges/" + f; dl.setAttribute("download", f);
+    if (state.fmt === "html") code.value = embedHtml();
+    else if (state.fmt === "md") code.value = embedMd();
+    else {
+      if (svgCache[f]) { code.value = svgCache[f]; }
+      else {
+        code.value = "Loading SVG…";
+        fetch("badges/" + f).then(function (r) { return r.text(); }).then(function (t) {
+          svgCache[f] = t; if (state.fmt === "svg" && file() === f) code.value = t;
+        }).catch(function () { code.value = "The SVG could not be loaded here. Use the HTML or Markdown code, or download the file from made-with.si."; });
+      }
+    }
+  }
+
+  document.querySelectorAll('input[name="variant"]').forEach(function (el) {
+    el.addEventListener("change", function () { if (el.checked) { state.variant = el.value; render(); } });
+  });
+  document.querySelectorAll('input[name="theme"]').forEach(function (el) {
+    el.addEventListener("change", function () { if (el.checked) { state.theme = el.value; render(); } });
+  });
+  document.querySelectorAll(".tab").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".tab").forEach(function (x) { x.setAttribute("aria-selected", "false"); });
+      b.setAttribute("aria-selected", "true"); state.fmt = b.getAttribute("data-fmt"); render();
+    });
+  });
+
+  var toastT;
+  function toast(msg) {
+    var t = document.querySelector(".toast");
+    if (!t) { t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+    t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 1800);
+  }
+  function copyFrom(ta, btn, doneLabel) {
+    var txt = ta.value, orig = btn.textContent;
+    var done = function () { btn.textContent = doneLabel; toast(doneLabel); setTimeout(function () { btn.textContent = orig; }, 1600); };
+    var fallback = function () { ta.focus(); ta.select(); try { document.execCommand("copy"); done(); } catch (e) { toast("Select the text and copy it"); } };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, fallback);
+    } else { fallback(); }
+  }
+  $("copy").addEventListener("click", function () { copyFrom(code, $("copy"), "Copied"); });
+
+  // Download only works on the real site, not inside previews.
+  if (/(^|\.)made-with\.si$/.test(location.hostname)) dl.hidden = false;
+
+  // Listing form
+  var form = $("listing"), err = $("f-err"), result = $("result"), rt = $("result-text"), ml = $("mail-link");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = $("f-name").value.trim(), url = $("f-url").value.trim(), desc = $("f-desc").value.trim(),
+        tools = $("f-tools").value.trim(), email = $("f-email").value.trim();
+    var missing = [];
+    if (!name) missing.push("product name");
+    if (!/^https?:\/\/\S+\.\S+/.test(url)) missing.push("a website address starting with https://");
+    if (!desc) missing.push("one line about it");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) missing.push("a valid email");
+    if (missing.length) { err.textContent = "Still needed: " + missing.join(", ") + "."; err.hidden = false; result.hidden = true; return; }
+    err.hidden = true;
+    var body = "Listing for made-with.si\n\nProduct: " + name + "\nWebsite: " + url + "\nAbout: " + desc + "\nBuilt with: " + (tools || "not stated") + "\nContact: " + email + "\n\nThe badge is on the site at: (paste the page where it appears)";
+    rt.value = body;
+    ml.href = "mailto:hello@made-with.si?subject=" + encodeURIComponent("Listing: " + name) + "&body=" + encodeURIComponent(body);
+    result.hidden = false;
+    rt.focus();
+  });
+  $("copy-listing").addEventListener("click", function () { copyFrom(rt, $("copy-listing"), "Copied"); });
+
+  render();
+})();
+</script>
+</body>
+</html>
